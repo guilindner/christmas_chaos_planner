@@ -125,6 +125,19 @@ CREATE TABLE IF NOT EXISTS counters (
   n REAL NOT NULL DEFAULT 0,
   PRIMARY KEY (key, user_id)
 );
+CREATE TABLE IF NOT EXISTS minigame_scores (
+  id TEXT PRIMARY KEY,
+  game TEXT NOT NULL,
+  level_id TEXT NOT NULL,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  score INTEGER NOT NULL,
+  saved INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  time_left INTEGER NOT NULL,
+  stars INTEGER NOT NULL DEFAULT 1,
+  updated_at INTEGER NOT NULL,
+  UNIQUE(game, level_id, user_id)
+);
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL                       -- JSON

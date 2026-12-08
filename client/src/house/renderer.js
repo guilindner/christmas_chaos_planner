@@ -443,6 +443,64 @@ function drawFuseBox(ctx, grinch, near, t) {
   }
 }
 
+function drawArcadeCabinet(ctx, t, grinch, near, reduceMotion) {
+  const f = furn('arcade');
+  if (!f) return;
+  const x = f.x + 2, y = f.y - 62, w = f.w - 4, h = f.h + 62;
+  ctx.save();
+  // floor shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.beginPath(); ctx.ellipse(f.x + f.w / 2, f.y + f.h + 2, 36, 9, 0, 0, Math.PI * 2); ctx.fill();
+  // cabinet body
+  ctx.fillStyle = grinch ? '#1b261b' : '#8b1e1b';
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, [10, 10, 4, 4]); ctx.fill();
+  ctx.strokeStyle = grinch ? '#39ff14' : '#d4ac0d';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  // marquee
+  ctx.fillStyle = grinch ? '#0d190d' : '#145a32';
+  ctx.fillRect(x + 6, y + 7, w - 12, 16);
+  ctx.fillStyle = grinch ? '#39ff14' : '#f9e79f';
+  ctx.font = 'bold 9px ui-monospace, monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('LEMMINGS', x + w / 2, y + 15);
+  // CRT screen
+  const sx = x + 8, sy = y + 27, sw = w - 16, sh = 38;
+  ctx.fillStyle = '#0b1726';
+  ctx.fillRect(sx, sy, sw, sh);
+  ctx.fillStyle = grinch ? '#2ecc40' : '#d6eaf8';
+  ctx.fillRect(sx, sy + sh - 10, sw, 10);
+  // tiny animated marching elves on the CRT
+  const phase = reduceMotion ? 0 : t;
+  for (let i = 0; i < 3; i++) {
+    const ex = sx + 6 + ((phase * 14 + i * 16) % (sw - 12));
+    ctx.fillStyle = grinch ? '#39ff14' : '#27ae60';
+    ctx.fillRect(Math.round(ex), sy + sh - 16, 4, 6);
+    ctx.fillStyle = '#e74c3c';
+    ctx.fillRect(Math.round(ex), sy + sh - 18, 4, 2);
+  }
+  // control deck + joystick + buttons
+  ctx.fillStyle = '#2c3e50';
+  ctx.fillRect(x + 4, y + 68, w - 8, 16);
+  ctx.fillStyle = '#bdc3c7'; ctx.fillRect(x + 15, y + 70, 3, 7);
+  ctx.fillStyle = grinch ? '#39ff14' : '#e74c3c';
+  ctx.beginPath(); ctx.arc(x + 16.5, y + 69, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f1c40f'; ctx.beginPath(); ctx.arc(x + 39, y + 75, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#2ecc71'; ctx.beginPath(); ctx.arc(x + 49, y + 75, 3, 0, Math.PI * 2); ctx.fill();
+  // coin door
+  ctx.fillStyle = '#1c2833';
+  ctx.fillRect(x + 16, y + 90, w - 32, 22);
+  ctx.fillStyle = grinch ? '#39ff14' : '#e67e22';
+  ctx.fillRect(x + 22, y + 96, 6, 8);
+  ctx.fillRect(x + w - 28, y + 96, 6, 8);
+  if (near) {
+    ctx.strokeStyle = `rgba(241,196,15,${0.5 + 0.5 * Math.sin(t * 6)})`;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x - 4, y - 4, w + 8, h + 8);
+  }
+  ctx.restore();
+}
+
 // ------------------------------------------------------------------ frame
 
 /**
@@ -473,11 +531,15 @@ export function renderWorld(ctx, f) {
     ctx.shadowBlur = 0;
   }
 
-  // y-sorted: tree + gift pile + avatars
-  const drawables = [{ y: TREE_BOX.y + TREE_BOX.h, draw: () => {
-    drawGiftPile(ctx, data.giftPile, TREE_BOX.x + TREE_BOX.w / 2, TREE_BOX.y + TREE_BOX.h + 16, { popAt: f.giftPop, now: f.now });
-    drawTree(ctx, TREE_BOX.x, TREE_BOX.y, TREE_BOX.w, TREE_BOX.h, { grinch, ornaments: data.ornaments, users: data.users, t, ornSize: 15 });
-  } }];
+  // y-sorted: tree + gift pile + arcade + avatars
+  const arcade = furn('arcade');
+  const drawables = [
+    { y: TREE_BOX.y + TREE_BOX.h, draw: () => {
+      drawGiftPile(ctx, data.giftPile, TREE_BOX.x + TREE_BOX.w / 2, TREE_BOX.y + TREE_BOX.h + 16, { popAt: f.giftPop, now: f.now });
+      drawTree(ctx, TREE_BOX.x, TREE_BOX.y, TREE_BOX.w, TREE_BOX.h, { grinch, ornaments: data.ornaments, users: data.users, t, ornSize: 15 });
+    } },
+    ...(arcade ? [{ y: arcade.y + arcade.h + 4, draw: () => drawArcadeCabinet(ctx, t, grinch, f.nearHotspot === 'arcade', prefs.reduceMotion) }] : []),
+  ];
   if (art.ready) for (const p of PROPS) {
     const pl = propPlacement(p);
     if (pl) drawables.push({ y: pl.bottom - 6, draw: () => drawObject(ctx, p.art, pl.cx, pl.bottom, pl.k) });

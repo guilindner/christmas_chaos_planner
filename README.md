@@ -74,6 +74,7 @@ Share an invite link like `https://your-host/?invite=JINGLE` to prefill the code
 - 🎄 **Tree:** gift exchange and decorating
 - 🎨 **Drawing wall**
 - 🧦 **Fireplace mantle**
+- 🕹️ **Arcade cabinet:** **Elf Lemmings** mini-game with 6 Christmas levels and shared house records
 - ⚡ **Fuse box:** in the hallway utility closet. Flipping it toggles Grinch Mode for everyone, permanently, until someone flips it back.
 
 **📊 North Pole Stats** (HUD button): a live dashboard with ~100 numbers and charts. It covers:

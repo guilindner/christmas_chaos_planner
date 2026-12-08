@@ -281,6 +281,20 @@ function Body({ s, t, eventAt }) {
             <Stat label="Quick-jumps" value={num(X.teleports)} />
           </div>
         </Card>
+        {s.arcade && (
+          <>
+            <Card title="🕹️ Elf Lemmings" span={2} sub={s.arcade.topScore ? `Top run: ${s.arcade.topScore.name} (${num(s.arcade.topScore.score)} pts)` : 'Arcade cabinet in the living room'}>
+              <div className="viz-stats">
+                <Stat label="Levels cleared" value={`${s.arcade.levelsCleared}/${s.arcade.totalLevels}`} />
+                <Stat label="Total wins" value={num(s.arcade.wins)} />
+                <Stat label="Elves saved" value={num(s.arcade.elvesSaved)} />
+              </div>
+            </Card>
+            <Card title="Arcade leaders" table={{ head: ['Player', 'Total Score'], rows: s.arcade.leaders.map(a => [a.name, a.n]) }}>
+              <HBars rows={s.arcade.leaders.map(a => ({ key: a.key, label: a.name, n: a.n }))} empty="No arcade scores yet." />
+            </Card>
+          </>
+        )}
 
         {/* ------------------------------------------------ activity */}
         <h2 className="dash-section">📈 Activity</h2>
