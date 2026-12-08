@@ -35,6 +35,23 @@ function pop(volume) {
 
 const LEVEL = { cozy: 0.25, festive: 0.4, hectic: 0.6, panic: 0.9, arrived: 0.5 };
 
+function tone(freq, endFreq, dur, type = 'sine', vol = 0.08, delay = 0) {
+  const a = ctx();
+  if (!a) return;
+  const t0 = a.currentTime + delay;
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t0);
+  if (endFreq !== freq) o.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(a.destination);
+  o.start(t0);
+  o.stop(t0 + dur + 0.02);
+}
+
 export const audio = {
   setStage(stage, on, grinch) {
     if (current.stage === stage && current.on === on && current.grinch === grinch) return;
@@ -72,4 +89,11 @@ export const audio = {
     g.gain.setValueAtTime(0.2, a.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.25);
     o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.3);
   },
+  lemmingSkill() { tone(520, 780, 0.08, 'triangle', 0.07); },
+  lemmingSaved() { tone(660, 880, 0.09, 'sine', 0.07); tone(990, 1320, 0.12, 'sine', 0.06, 0.07); },
+  lemmingSplat() { tone(240, 65, 0.16, 'sawtooth', 0.07); },
+  lemmingPop() { tone(180, 50, 0.22, 'square', 0.11); },
+  lemmingClink() { tone(1280, 960, 0.07, 'square', 0.05); },
+  lemmingWin() { [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.16, 'triangle', 0.08, i * 0.08)); },
+  lemmingLose() { [392, 349, 311, 261].forEach((f, i) => tone(f, f, 0.18, 'sawtooth', 0.06, i * 0.11)); },
 };

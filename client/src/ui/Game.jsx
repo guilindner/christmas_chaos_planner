@@ -12,6 +12,7 @@ import { Kitchen } from './Kitchen.jsx';
 import { TreeModal } from './TreeModal.jsx';
 import { WallModal } from './WallModal.jsx';
 import { FireplaceModal } from './FireplaceModal.jsx';
+import { ArcadeModal } from './ArcadeModal.jsx';
 import { Settings } from './Settings.jsx';
 import { Elf } from './Elf.jsx';
 import { DPad } from './DPad.jsx';
@@ -60,12 +61,14 @@ export function Game() {
   const jump = async id => {
     setJumpOpen(false);
     try {
-      const pos = await act('teleport', { hotspot: id });
+      const pos = await act('teleport', { hotspot: id }, { quiet: id === 'arcade' });
       const p = live.positions[me];
       if (p && pos) { p.x = pos.x; p.y = pos.y; p.dir = 'up'; }
       if (id === 'fusebox') toast('You are standing at the fuse box. Click it… if you dare. ⚡', 'warn');
       else openModal(id);
-    } catch { /* toasted */ }
+    } catch {
+      if (id === 'arcade') openModal('arcade');
+    }
   };
 
   const sleeperAction = async (type, extra = {}) => {
@@ -105,6 +108,7 @@ export function Game() {
               </div>
             )}
           </div>
+          <button className="btn" onClick={() => openModal('arcade')} title="Elf Lemmings mini-game" aria-label="Elf Lemmings mini-game">🕹️</button>
           <button className="btn" onClick={() => openModal('stats')} title="North Pole stats" aria-label="North Pole stats">📊</button>
           <button className="btn" onClick={() => openModal('avatar')} title="Edit your avatar">👤</button>
           <button className="btn" onClick={() => openModal('settings')} title="Settings">⚙️</button>
@@ -119,7 +123,7 @@ export function Game() {
 
       <Chat />
       <DPad />
-      {prefs.elf && !modal?.id?.startsWith('avatar') && <Elf />}
+      {prefs.elf && modal?.id !== 'avatar' && modal?.id !== 'arcade' && <Elf />}
 
       {sleeperMenu && (
         <div className="popover-backdrop" onPointerDown={() => setSleeperMenu(null)}>
@@ -151,6 +155,7 @@ export function Game() {
       {modal?.id === 'tree' && <TreeModal />}
       {modal?.id === 'wall' && <WallModal />}
       {modal?.id === 'fireplace' && <FireplaceModal />}
+      {modal?.id === 'arcade' && <ArcadeModal />}
       {modal?.id === 'settings' && <Settings />}
       {modal?.id === 'stats' && <Dashboard />}
 

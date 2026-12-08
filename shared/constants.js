@@ -68,6 +68,10 @@ export const POSITION_HZ = 15;
 export const CHAT_HISTORY = 100;
 export const CHAT_MAX_LEN = 240;
 
+export const MINIGAME_ID = 'lemmings';
+export const MINIGAMES = ['lemmings'];
+export const LEMMINGS_SKILLS = ['climber', 'floater', 'bomber', 'blocker', 'builder', 'basher', 'miner', 'digger'];
+
 /** Panic stage from milliseconds remaining until the event. */
 export function panicStage(msLeft) {
   const day = 86_400_000;

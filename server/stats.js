@@ -9,6 +9,7 @@ import { ROOMS } from '../shared/world.js';
 import {
   DISH_CATEGORIES, AISLES, ORNAMENT_TYPES, MAX_ORNAMENTS_PER_USER, WISHLIST_MIN, CHARACTERS, charOf, DRAW_STAMPS,
 } from '../shared/constants.js';
+import { LEMMINGS_LEVELS } from '../shared/lemmings/levels.js';
 
 const DAY = 86_400_000;
 const parseJson = (s, fallback) => { try { return JSON.parse(s); } catch { return fallback; } };
@@ -149,6 +150,14 @@ export function computeStats(house, me, { tzOffset = 0 } = {}) {
   }
   const firstActivity = Math.min(...users.map(u => u.created_at));
 
+  // ---------------------------------------------------------------- arcade mini-game
+  const miniRows = db.prepare("SELECT * FROM minigame_scores WHERE game = 'lemmings' ORDER BY score DESC, updated_at ASC").all();
+  const byUser = {};
+  for (const r of miniRows) byUser[r.user_id] = (byUser[r.user_id] ?? 0) + r.score;
+  const levelsCleared = new Set(miniRows.map(r => r.level_id)).size;
+  const elvesSaved = sumBy(miniRows, r => r.saved);
+  const topRow = miniRows[0] ?? null;
+
   return {
     at: t,
     house: { name: settings.house_name, event: settings.event_datetime, since: Number.isFinite(firstActivity) ? firstActivity : t },
@@ -243,6 +252,14 @@ export function computeStats(house, me, { tzOffset = 0 } = {}) {
       unibrows: ev['doodle:sharpie-unibrow'] ?? 0,
       wakeUps: (ev.wake ?? 0) + (ev['wake-doodled'] ?? 0),
       teleports: ev.teleport ?? 0,
+    },
+    arcade: {
+      wins: ev['lemmings-win'] ?? 0,
+      levelsCleared,
+      totalLevels: LEMMINGS_LEVELS.length,
+      elvesSaved,
+      topScore: topRow ? { name: nameOf[topRow.user_id] ?? 'Someone', levelId: topRow.level_id, score: topRow.score } : null,
+      leaders: named(top(byUser, 6)),
     },
     activity: { daily, heat, series: activity.map(([k]) => k) },
   };

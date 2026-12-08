@@ -518,3 +518,82 @@ body.grinch .dash {
   .door { aspect-ratio: 1.2; }
   .door-icon { font-size: .8rem; margin: 10px 0 0 8px; }
 }
+
+/* ------------------------------------------------------------------ Elf Lemmings arcade */
+.lemmings-wrap { display: flex; flex-direction: column; gap: 10px; }
+.lemmings-topbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.lemmings-title-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lemmings-select { min-height: 32px; padding: 4px 10px; font-weight: 700; font-size: .9rem; }
+.lemmings-stat-pill {
+  background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 4px 10px; font-size: .8rem; font-variant-numeric: tabular-nums;
+}
+.lemmings-stat-pill.ok { border-color: var(--accent-2); color: var(--accent-2); }
+.lemmings-stat-pill.warn { border-color: var(--danger); color: var(--danger); }
+.lemmings-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.lemmings-stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; background: #091529;
+  border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+  user-select: none; touch-action: none;
+}
+.lemmings-canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; cursor: crosshair; }
+.lemmings-canvas.can-target { cursor: pointer; }
+
+.lemmings-overlay {
+  position: absolute; inset: 0; background: rgba(9, 15, 25, 0.72);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.lemmings-banner {
+  background: var(--panel); color: var(--ink); border: 2px solid var(--line);
+  border-radius: var(--radius); padding: 18px 22px; max-width: 420px; width: 100%;
+  text-align: center; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+}
+.lemmings-banner.won { border-color: var(--gold); }
+.lemmings-stars { font-size: 1.35rem; letter-spacing: 2px; }
+
+.lemmings-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: .85rem; padding: 0 2px;
+}
+.lemmings-hover { font-weight: 700; }
+
+.lemmings-toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch;
+  background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px;
+}
+.lemmings-rr {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+  padding: 4px 10px; border-right: 1px solid var(--line); font-variant-numeric: tabular-nums;
+}
+.rr-label { font-size: .7rem; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+
+.lemmings-skills {
+  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; flex: 1 1 auto;
+}
+.skill-btn {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 6px 4px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel);
+  cursor: pointer; transition: transform .08s, border-color .12s, background .12s;
+}
+.skill-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.skill-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--panel)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent); }
+.skill-btn:disabled { opacity: .42; cursor: default; }
+.skill-key { position: absolute; top: 3px; left: 5px; font-size: .65rem; font-weight: 800; color: var(--muted); }
+.skill-icon { font-size: 1.15rem; line-height: 1.1; }
+.skill-name { font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.skill-count { font-size: .78rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.lemmings-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.lemmings-level-card {
+  background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 12px; display: flex; flex-direction: column; gap: 6px;
+}
+.lemmings-level-card.current { border-color: var(--accent); }
+.lemmings-board { display: flex; flex-direction: column; gap: 12px; }
+.lemmings-board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+
+@media (max-width: 720px) {
+  .lemmings-skills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lemmings-rr { border-right: none; border-bottom: 1px solid var(--line); width: 100%; flex-direction: row; justify-content: space-between; padding: 2px 4px 6px; }
+}

@@ -50,6 +50,7 @@ export const FURNITURE = [
   { id: 'coat-rack', x: 1150, y: 980, w: 50, h: 50, solid: true },
   { id: 'shoe-rack', x: 1260, y: 1040, w: 120, h: 40, solid: true },
   { id: 'boxes', x: 1690, y: 860, w: 80, h: 60, solid: true },
+  { id: 'arcade', x: 36, y: 720, w: 70, h: 60, solid: true },
 ];
 
 // Wall-face decor (not collidable — lives on the north wall face).
@@ -76,6 +77,8 @@ export const HOTSPOTS = [
     hint: 'Hang & stuff stockings' },
   { id: 'fusebox', name: 'Fuse Box', icon: '⚡', at: { x: 1700, y: 1000 }, click: { x: 1740, y: 930, w: 40, h: 60 }, radius: 90,
     hint: 'Do not touch. Seriously.' },
+  { id: 'arcade', name: 'Elf Lemmings', icon: '🕹️', at: { x: 145, y: 760 }, click: { x: 26, y: 650, w: 92, h: 136 }, radius: 120,
+    hint: 'Rescue marching elves in a Lemmings mini-game' },
 ];
 
 export const SPAWN = { x: 1450, y: 900 };

@@ -6,9 +6,11 @@ import { drawSecretSanta } from './santa.js';
 import {
   AISLES, DISH_CATEGORIES, DISH_STATUS, AVATAR_OPTIONS, DIRECTIONS, ORNAMENT_TYPES, TOPPER_TYPES, MAX_ORNAMENTS_PER_USER,
   STOCKING_PATTERNS, STOCKING_ITEM_TYPES, TRINKETS, MIN_STOCKING_SLOTS, WISHLIST_MAX, GRINCH_COOLDOWN_MS,
-  CHAT_HISTORY, CHAT_MAX_LEN, WALL_CANVAS, POSITION_HZ,
+  CHAT_HISTORY, CHAT_MAX_LEN, WALL_CANVAS, POSITION_HZ, MINIGAME_ID,
 } from '../shared/constants.js';
 import { WORLD, hotspotById, distance, isWalkable } from '../shared/world.js';
+import { levelById } from '../shared/lemmings/levels.js';
+import { maxLevelScore } from '../shared/lemmings/engine.js';
 
 export class ActionError extends Error {}
 const fail = msg => { throw new ActionError(msg); };
@@ -243,6 +245,20 @@ export class House {
     });
     const stockingSlots = Math.max(MIN_STOCKING_SLOTS, users.length + 2);
 
+    // Mini-game high scores (public within the house)
+    const minigameScores = db.prepare('SELECT * FROM minigame_scores ORDER BY score DESC, updated_at ASC').all().map(r => ({
+      game: r.game,
+      levelId: r.level_id,
+      userId: r.user_id,
+      userName: nameOf[r.user_id] ?? 'Someone',
+      score: r.score,
+      saved: r.saved,
+      total: r.total,
+      timeLeft: r.time_left,
+      stars: r.stars,
+      at: r.updated_at,
+    }));
+
     return {
       serverNow: now(),
       settings: {
@@ -264,6 +280,7 @@ export class House {
       stockings,
       stockingSlots,
       stockingsSealed: sealed,
+      minigameScores,
     };
   }
 
@@ -657,5 +674,43 @@ const ACTIONS = {
     this.move(user.id, { x: h.at.x, y: h.at.y, dir: 'up', moving: false });
     logEvent(this.db, 'teleport', user.id);
     return { x: h.at.x, y: h.at.y };
+  },
+
+  // ---------------- arcade mini-game
+  'minigame.score'(user, p) {
+    const game = oneOf(p.game ?? MINIGAME_ID, [MINIGAME_ID], 'game');
+    const level = levelById(p.levelId) ?? fail('Unknown level');
+    const saved = Number(p.saved);
+    if (!Number.isInteger(saved) || saved < level.required || saved > level.total) fail('Invalid saved count');
+    const timeLeft = Number(p.timeLeft);
+    if (!Number.isInteger(timeLeft) || timeLeft < 0 || timeLeft > level.timeSec) fail('Invalid time remaining');
+    const stars = Number(p.stars ?? 1);
+    if (!Number.isInteger(stars) || stars < 1 || stars > 3) fail('Invalid star rating');
+    const score = Number(p.score);
+    if (!Number.isInteger(score) || score < 0 || score > maxLevelScore(level)) fail('Invalid score');
+
+    const prevBest = this.db.prepare('SELECT MAX(score) AS best FROM minigame_scores WHERE game = ? AND level_id = ?')
+      .get(game, level.id)?.best ?? 0;
+    const mine = this.db.prepare('SELECT * FROM minigame_scores WHERE game = ? AND level_id = ? AND user_id = ?')
+      .get(game, level.id, user.id);
+    const improved = !mine || score > mine.score || (score === mine.score && stars > mine.stars);
+    const t = now();
+
+    if (improved) {
+      if (mine) {
+        this.db.prepare('UPDATE minigame_scores SET score = ?, saved = ?, total = ?, time_left = ?, stars = ?, updated_at = ? WHERE id = ?')
+          .run(score, saved, level.total, timeLeft, stars, t, mine.id);
+      } else {
+        this.db.prepare('INSERT INTO minigame_scores(id, game, level_id, user_id, score, saved, total, time_left, stars, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+          .run(id(), game, level.id, user.id, score, saved, level.total, timeLeft, stars, t);
+      }
+    }
+
+    logEvent(this.db, 'lemmings-win', user.id);
+    const isHouseRecord = score > prevBest;
+    if (isHouseRecord) {
+      this.systemChat(`🕹️ ${user.display_name} set a new Elf Lemmings record on "${level.name}" (${saved}/${level.total} saved, ${score} pts)!`);
+    }
+    return { improved, isHouseRecord, score: Math.max(score, mine?.score ?? 0) };
   },
 };
