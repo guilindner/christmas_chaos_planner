@@ -1,6 +1,7 @@
 // Network + client state. React components read `store` via useStore();
 // the canvas reads the mutable `live` object every frame (no React re-renders at 60 FPS).
 import { io } from 'socket.io-client';
+import { createWsClient } from './ws-client.js';
 import { useSyncExternalStore } from 'react';
 import { BUBBLE_MS, GRINCH_TRAIL_MS } from '../../shared/constants.js';
 
@@ -109,7 +110,9 @@ let socket = null;
 
 export function connect() {
   if (socket || !store.get().token) return;
-  socket = io({ auth: { token: store.get().token }, transports: ['websocket', 'polling'] });
+  socket = import.meta.env.VITE_TRANSPORT === 'ws'
+    ? createWsClient({ token: store.get().token })
+    : io({ auth: { token: store.get().token }, transports: ['websocket', 'polling'] });
 
   socket.on('connect', () => store.set({ connected: true }));
   socket.on('disconnect', () => store.set({ connected: false }));

@@ -4,7 +4,7 @@
 //  - Wishlist claims: counted over everyone else's items, so you never learn anything about your own list.
 //  - Stockings: counts per stocking are already on the badges; what's inside (trinket mix) only after the big day.
 //  - Grinch flips: counted, never attributed (the house only ever says "someone").
-import { getSettings, now } from './db.js';
+import { getSettings, now } from './schema.js';
 import { ROOMS } from '../shared/world.js';
 import {
   DISH_CATEGORIES, AISLES, ORNAMENT_TYPES, MAX_ORNAMENTS_PER_USER, WISHLIST_MIN, CHARACTERS, charOf, DRAW_STAMPS,
