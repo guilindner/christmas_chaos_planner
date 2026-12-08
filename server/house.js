@@ -1,6 +1,6 @@
 // Domain logic for the shared house: personalized state snapshots (privacy filtering),
 // validated actions, presence, and real-time fan-out over Socket.io.
-import { id, now, getSettings, setSetting, tx, logEvent, bumpCounter } from './db.js';
+import { id, now, getSettings, setSetting, tx, logEvent, bumpCounter } from './schema.js';
 import { computeStats } from './stats.js';
 import { drawSecretSanta } from './santa.js';
 import {

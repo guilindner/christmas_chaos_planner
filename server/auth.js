@@ -1,6 +1,6 @@
 // Invite code + name + PIN auth. Tokens are opaque random strings stored in `sessions`.
 import { scryptSync, randomBytes, timingSafeEqual } from 'node:crypto';
-import { id, now } from './db.js';
+import { id, now } from './schema.js';
 import { SPAWN } from '../shared/world.js';
 
 export class AuthError extends Error {
