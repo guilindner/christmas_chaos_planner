@@ -1,0 +1,392 @@
+{
+ "cell": 96,
+ "dirs": [
+  "south",
+  "south-east",
+  "east",
+  "north-east",
+  "north",
+  "north-west",
+  "west",
+  "south-west"
+ ],
+ "walkRows": {
+  "south": 1,
+  "east": 2,
+  "north": 3
+ },
+ "chars": {
+  "sweater-red": {
+   "label": "Reindeer sweater",
+   "feet": 79,
+   "top": 16,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "santa": {
+   "label": "Santa",
+   "feet": 78,
+   "top": 18,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "mrs-claus": {
+   "label": "Mrs. Claus",
+   "feet": 77,
+   "top": 18,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "elf": {
+   "label": "Elf",
+   "feet": 78,
+   "top": 17,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "snowman": {
+   "label": "Snowman",
+   "feet": 79,
+   "top": 16,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "reindeer": {
+   "label": "Reindeer",
+   "feet": 78,
+   "top": 17,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "gingerbread": {
+   "label": "Gingerbread",
+   "feet": 76,
+   "top": 19,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "penguin": {
+   "label": "Penguin",
+   "feet": 76,
+   "top": 18,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "nutcracker": {
+   "label": "Nutcracker",
+   "feet": 77,
+   "top": 19,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "grandma": {
+   "label": "Grandma",
+   "feet": 77,
+   "top": 18,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "grandpa": {
+   "label": "Grandpa",
+   "feet": 79,
+   "top": 17,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "onesie-kid": {
+   "label": "Onesie kid",
+   "feet": 76,
+   "top": 18,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "sweater-green": {
+   "label": "Tree sweater",
+   "feet": 78,
+   "top": 18,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "sweater-blue": {
+   "label": "Snowflake sweater",
+   "feet": 75,
+   "top": 20,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "flannel": {
+   "label": "Cocoa lumberjack",
+   "feet": 76,
+   "top": 19,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  },
+  "candy-hoodie": {
+   "label": "Candy hoodie",
+   "feet": 77,
+   "top": 18,
+   "walk": [
+    "south",
+    "east",
+    "north"
+   ],
+   "frames": 8
+  }
+ },
+ "objects": {
+  "tree": [
+   85,
+   138
+  ],
+  "tree-grinch": [
+   50,
+   138
+  ],
+  "fireplace": [
+   96,
+   73
+  ],
+  "flames": [
+   34,
+   42
+  ],
+  "flames-green": [
+   30,
+   39
+  ],
+  "sofa": [
+   115,
+   52
+  ],
+  "armchair": [
+   58,
+   54
+  ],
+  "coffee-table": [
+   84,
+   54
+  ],
+  "rug": [
+   188,
+   112
+  ],
+  "bookshelf": [
+   50,
+   104
+  ],
+  "piano": [
+   72,
+   79
+  ],
+  "lamp": [
+   26,
+   74
+  ],
+  "poinsettia": [
+   32,
+   41
+  ],
+  "window": [
+   82,
+   63
+  ],
+  "gauge": [
+   54,
+   54
+  ],
+  "present-red": [
+   24,
+   25
+  ],
+  "present-green": [
+   24,
+   25
+  ],
+  "present-blue": [
+   24,
+   25
+  ],
+  "counter": [
+   203,
+   52
+  ],
+  "fridge": [
+   43,
+   93
+  ],
+  "island": [
+   132,
+   68
+  ],
+  "dining-table": [
+   117,
+   117
+  ],
+  "coat-rack": [
+   42,
+   90
+  ],
+  "boots": [
+   49,
+   27
+  ],
+  "doormat": [
+   65,
+   34
+  ],
+  "runner": [
+   38,
+   173
+  ],
+  "console": [
+   50,
+   48
+  ],
+  "fusebox": [
+   29,
+   41
+  ],
+  "fusebox-down": [
+   32,
+   47
+  ],
+  "boxes": [
+   48,
+   56
+  ],
+  "broom": [
+   30,
+   35
+  ]
+ },
+ "tiles": [
+  "floors-a-lower",
+  "floors-a-upper",
+  "floors-b-lower",
+  "floors-b-upper",
+  "walls-lower",
+  "walls-upper"
+ ],
+ "icons": {
+  "bauble-red": [
+   22,
+   28
+  ],
+  "bauble-gold": [
+   26,
+   32
+  ],
+  "bauble-blue": [
+   19,
+   26
+  ],
+  "candy-cane": [
+   29,
+   30
+  ],
+  "lights": [
+   18,
+   24
+  ],
+  "bell": [
+   16,
+   20
+  ],
+  "star": [
+   30,
+   30
+  ],
+  "pizza": [
+   24,
+   22
+  ],
+  "disco-ball": [
+   20,
+   28
+  ],
+  "rubber-chicken": [
+   28,
+   26
+  ],
+  "pickle": [
+   22,
+   30
+  ],
+  "angel": [
+   28,
+   28
+  ]
+ },
+ "anims": {
+  "flames": {
+   "w": 48,
+   "h": 48,
+   "frames": 9
+  },
+  "flames-green": {
+   "w": 48,
+   "h": 48,
+   "frames": 9
+  }
+ }
+}
