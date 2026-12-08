@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-*
+.env
+.playwright-mcp/
+art/.venv/
+art/pixellab/.cache/
+__pycache__/
